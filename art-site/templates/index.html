@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yhon's Art</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- PERFIL IZQUIERDA -->
+
+        <aside class="sidebar">
+
+            <img
+                class="profile-pic"
+                src="{{ url_for('static', filename='profile.png') }}"
+            >
+
+            <h1>Yhon</h1>
+
+            <p>
+                Artista digital.<br>
+                Me gusta dibujar, estoy estudiando Ingeniería en Software e hice esta página para ver si alguien está interesado en donarme si le gusta mi arte porque no sé hacer comisiones xd
+            </p>
+
+            <a class="donate-btn"
+               href="https://ko-fi.com/yhon1404"
+               target="_blank">
+               Donar
+            </a>
+
+        </aside>
+
+        <!-- GALERIA DERECHA -->
+
+        <main>
+
+            {% for image in images %}
+
+            <div class="art-card">
+
+                <img
+                    src="{{ url_for('static', filename='uploads/' + image) }}"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+            {% endfor %}
+
+        </main>
+
+    </div>
+
+    <!-- FULLSCREEN -->
+
+    <div id="fullscreen-view" onclick="closeImage()">
+        <img id="fullscreen-image">
+    </div>
+
+    <script>
+
+        function openImage(src){
+
+            document.getElementById("fullscreen-view").style.display = "flex";
+
+            document.getElementById("fullscreen-image").src = src;
+        }
+
+        function closeImage(){
+
+            document.getElementById("fullscreen-view").style.display = "none";
+        }
+
+    </script>
+
+</body>
+</html>
